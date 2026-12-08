@@ -104,6 +104,56 @@
     background: var(--surface); color: var(--accent); font-size: 1.1rem; cursor: pointer; z-index: 40;
   }
   footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 30px 0 0; }
+  /* Background: faded photo collage blended into the palette */
+  .bg-blend { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .bg-blend::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, var(--bg) 0%, transparent 25%, transparent 75%, var(--bg) 100%);
+  }
+  .tile {
+    position: absolute;
+    background-size: cover; background-position: center;
+    filter: grayscale(1) contrast(1.05);
+    opacity: .22;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 72%);
+    mask-image: radial-gradient(ellipse at center, #000 40%, transparent 72%);
+  }
+  .t1 { background-image: url("img/sulthana1.jpeg"); }
+  .t2 { background-image: url("img/sulthana2.jpeg"); }
+  .t3 { background-image: url("img/sulthana3.JPG"); }
+  .t4 { background-image: url("img/sulthana4.JPG"); }
+
+  /* Mobile (default) */
+  .tile { width: 70vw; aspect-ratio: 3 / 4; }
+  .t1 { top: 2%; left: -22vw; }
+  .t2 { top: 34%; right: -20vw; }
+  .t3 { bottom: 4%; left: -12vw; width: 60vw; }
+  .t4 { top: 66%; right: -18vw; width: 55vw; }
+
+  /* Fluid type and spacing */
+  #cover h1 { font-size: clamp(1.8rem, 7vw, 3.2rem); }
+  .hero h1 { font-size: clamp(2rem, 8vw, 3.6rem); }
+  h2 { font-size: clamp(1.4rem, 4.5vw, 2rem); }
+  .event, .countdown div { background: color-mix(in srgb, var(--surface) 88%, transparent); }
+  form { max-width: 100%; }
+
+  /* Tablet and desktop */
+  @media (min-width: 900px) {
+    .wrap { max-width: 1040px; padding-top: 48px; }
+    .tile { width: 30vw; aspect-ratio: auto; }
+    .t1 { top: -6%; left: -4vw; width: 34vw; height: 80vh; }
+    .t2 { top: 36%; right: -3vw; width: 28vw; height: 60vh; }
+    .t3 { bottom: -4%; left: 26vw; width: 24vw; height: 70vh; }
+    .t4 { top: 10%; right: 16vw; width: 20vw; height: 50vh; }
+    .hero-photo { max-width: 420px; }
+    .events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .events-grid .event { margin-top: 0; }
+    .countdown { max-width: 640px; margin-left: auto; margin-right: auto; }
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+    .gallery .wide { grid-column: auto; aspect-ratio: 3 / 4; }
+    form { max-width: 620px; margin-left: auto; margin-right: auto; }
+  }
 </style>
 </head>
 <body>
@@ -115,6 +165,13 @@
   <div class="tap">Tap to open</div>
 </div>
 
+<div class="bg-blend" aria-hidden="true">
+  <div class="tile t1"></div>
+  <div class="tile t2"></div>
+  <div class="tile t3"></div>
+  <div class="tile t4"></div>
+</div>
+
 <audio id="song" loop preload="none" src="music.mp3"></audio>
 <button id="music" aria-label="Toggle music" hidden>&#9835;</button>
 
@@ -124,9 +181,9 @@
     <div class="small">Together with our families</div>
     <h1>Couple Name<br>&amp; Partner Name</h1>
     <div class="date">27 &amp; 28 December 2026</div>
-    <div class="hero-photo">
+    <!-- <div class="hero-photo">
       <img src="img/couple.jpg" alt="The couple together">
-    </div>
+    </div> -->
   </div>
 
   <div class="divider">&#10047;</div>
@@ -149,7 +206,7 @@
 
   <section>
     <h2>Events</h2>
-
+    <div class="events-grid">
     <div class="event">
       <h3>Nikah</h3>
       <dl>
@@ -177,16 +234,17 @@
         <a class="btn" href="#" data-ics="reception">Add to calendar</a>
       </div>
     </div>
+    </div>
   </section>
 
-  <section>
+  <!-- <section>
     <h2>Our Story</h2>
     <div class="gallery">
       <img src="img/welcome-sign.jpg" alt="Welcome sign with the couple's names">
       <img src="img/childhood.jpg" alt="Childhood photo of the couple">
       <img class="wide" src="img/henna-rings.jpg" alt="Hands with henna and rings">
     </div>
-  </section>
+  </section> -->
 
   <section>
     <h2>Will you be joining us?</h2>
