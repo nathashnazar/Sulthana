@@ -161,7 +161,11 @@
 <!-- Cover: tapping opens the invitation and starts music -->
 <div id="cover" role="button" tabindex="0" aria-label="Open invitation">
   <div class="small">You're invited to the wedding of</div>
-  <h1>Couple Name &amp; Partner</h1>
+  <h1>
+    Sulthana Mehaboob<br>
+    &<br>
+    Muhammed Faiz Hussain
+    </h1>
   <div class="tap">Tap to open</div>
 </div>
 
@@ -172,26 +176,30 @@
   <div class="tile t4"></div>
 </div>
 
-<audio id="song" loop preload="none" src="music.mp3"></audio>
-<button id="music" aria-label="Toggle music" hidden>&#9835;</button>
+<!-- <audio id="song" loop preload="none" src="music.mp3"></audio>
+<button id="music" aria-label="Toggle music" hidden>&#9835;</button> -->
 
 <main class="wrap">
 
   <div class="hero">
     <div class="small">Together with our families</div>
-    <h1>Couple Name<br>&amp; Partner Name</h1>
-    <div class="date">27 &amp; 28 December 2026</div>
+    <h1>
+    Sulthana Mehaboob<br>
+    &<br>
+    Muhammed Faiz Hussain
+    </h1>
+    <div class="date">1 January 2027 &amp; 2 January 2027</div>
     <!-- <div class="hero-photo">
       <img src="img/couple.jpg" alt="The couple together">
     </div> -->
   </div>
 
   <div class="divider">&#10047;</div>
-  <p class="verse">Replace this with a verse or blessing of your choice.</p>
+  <p class="verse">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
 
   <section>
     <p class="lead">We are getting married and would love for you to celebrate with us.</p>
-    <p class="lead" style="margin-top:14px">Son of Father's Name &amp; Mother's Name<br>Daughter of Father's Name &amp; Mother's Name</p>
+    <p class="lead" style="margin-top:14px">Puthalath Mehaboob &amp; Subu Shaharban<br>Zakir Hussain &amp; Fathima Zakir</p>
   </section>
 
   <section>
@@ -301,7 +309,7 @@
   });
 
   // Countdown to the first event (set your date and time here)
-  const target = new Date('2026-12-27T16:00:00+04:00').getTime();
+  const target = new Date('2027-01-01T16:00:00+04:00').getTime();
   function tick() {
     const diff = Math.max(0, target - Date.now());
     const pad = n => String(n).padStart(2, '0');
