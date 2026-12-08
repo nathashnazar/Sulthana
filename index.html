@@ -10,19 +10,27 @@
 <meta property="og:type" content="website">
 <style>
   :root {
-    --bg: #faf6f0;
-    --surface: #ffffff;
-    --ink: #3b2f2a;
-    --muted: #7a6a62;
-    --accent: #b08968;
-    --accent-soft: #efe3d5;
-    --line: #e6d9cc;
+    --bg: #E2D9CB;          /* cream */
+    --surface: #F7F3EC;     /* lighter cream for cards */
+    --ink: #022E4C;         /* deep navy */
+    --muted: #517493;       /* slate blue */
+    --accent: #56061D;      /* burgundy */
+    --accent-soft: #E2D9CB;
+    --line: #517493;
+    --on-accent: #ffffff;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #1f1a17; --surface: #2a2320; --ink: #f3ebe3; --muted: #b9a89a;
-      --accent: #d4a77c; --accent-soft: #3a302a; --line: #4a3e36; color-scheme: dark;
+      --bg: #022E4C;          /* deep navy */
+      --surface: #073955;
+      --ink: #E2D9CB;         /* cream */
+      --muted: #8FA9C2;
+      --accent: #E2D9CB;
+      --accent-soft: #073955;
+      --line: #517493;
+      --on-accent: #022E4C;
+      color-scheme: dark;
     }
   }
   * { box-sizing: border-box; }
@@ -79,7 +87,7 @@
     border: 1px solid var(--accent); background: transparent;
     padding: 10px 16px; border-radius: 999px; font: inherit; font-size: .9rem; cursor: pointer;
   }
-  .btn.solid { background: var(--accent); color: #fff; }
+  .btn.solid { background: var(--accent); color: var(--on-accent); }
   /* Form */
   form { display: grid; gap: 14px; margin-top: 20px; }
   label { display: grid; gap: 6px; font-size: .9rem; color: var(--muted); }
