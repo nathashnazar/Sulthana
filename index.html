@@ -91,6 +91,12 @@
   .radio input { width: auto; }
   .submit { margin-top: 6px; }
   .note { font-size: .85rem; color: var(--muted); text-align: center; margin-top: 10px; }
+  /* Photos */
+  .hero-photo { margin: 24px auto 0; max-width: 340px; }
+  .hero-photo img { width: 100%; height: auto; display: block; border-radius: 180px 180px 16px 16px; border: 1px solid var(--line); }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .gallery img { width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; }
+  .gallery .wide { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
   /* Music */
   #music {
     position: fixed; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
@@ -118,10 +124,13 @@
     <div class="small">Together with our families</div>
     <h1>Couple Name<br>&amp; Partner Name</h1>
     <div class="date">27 &amp; 28 December 2026</div>
+    <div class="hero-photo">
+      <img src="img/couple.jpg" alt="The couple together">
+    </div>
   </div>
 
   <div class="divider">&#10047;</div>
-  <p class="verse">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  <p class="verse">Replace this with a verse or blessing of your choice.</p>
 
   <section>
     <p class="lead">We are getting married and would love for you to celebrate with us.</p>
@@ -167,6 +176,15 @@
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Venue+Name+City" target="_blank" rel="noopener">Open map</a>
         <a class="btn" href="#" data-ics="reception">Add to calendar</a>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Our Story</h2>
+    <div class="gallery">
+      <img src="img/welcome-sign.jpg" alt="Welcome sign with the couple's names">
+      <img src="img/childhood.jpg" alt="Childhood photo of the couple">
+      <img class="wide" src="img/henna-rings.jpg" alt="Hands with henna and rings">
     </div>
   </section>
 
