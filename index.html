@@ -1,24 +1,19 @@
-Here's the full page with the placeholders marked so you can find them quickly. Search the code for `CHANGE:` to find each one.
-
-Before you use it, check that the RSVP form still posts to your own backend. The `API` constant is empty here, which means the page runs in demo mode and saves RSVPs only in the browser. For real guest replies, paste your Apps Script URL into `API`.
-
-```html
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sulthana Mehboob"> <!-- CHANGE: e.g. "Bride Name & Groom Name" -->
-<meta property="og:description" content="CHANGE: Reception · Date · Venue"> <!-- CHANGE: event date and venue -->
-<meta property="og:url" content="CHANGE: https://your-site.pages.dev/reception"> <!-- CHANGE: your site URL -->
-<meta property="og:image" content="CHANGE: https://your-site.pages.dev/img/og/reception-v2.jpg"> <!-- CHANGE: your OG image URL -->
+<meta property="og:title" content="Sulthana Mehaboob & Muhammed Faiz Hussain">
+<meta property="og:description" content="CHANGE: Reception · Date · Venue">
+<meta property="og:url" content="CHANGE: https://your-site.pages.dev/reception">
+<meta property="og:image" content="CHANGE: https://your-site.pages.dev/img/og/reception-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="/img/hero.jpg">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>CHANGE: Groom & Bride Wedding</title> <!-- CHANGE: page title -->
+<title>Muhammed Faiz Hussain & Sulthana Mehaboob Wedding</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..700;1,400..700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Gloock&family=Italiana&family=Playfair+Display:ital,wght@0,500;1,500&family=Cinzel:wght@500&family=Marcellus&family=Prata&family=DM+Serif+Display&family=Fraunces:ital,opsz,wght@1,9..144,400&family=Josefin+Sans:wght@300&family=Instrument+Serif&family=Mrs+Saint+Delafield&family=Hanken+Grotesk:wght@400;500;600&family=Amiri&display=swap">
@@ -349,7 +344,7 @@ html.covered,html.covered body{overflow:hidden}
   <div class="cover-bg" id="cover-bg"></div>
   <div class="cover-in">
     <p class="label">You're invited to the wedding of</p>
-    <p class="cover-names"><span class="caps">CHANGE: Bride first name</span><span class="script">and</span><span class="caps">CHANGE: Groom first name</span></p> <!-- CHANGE -->
+    <p class="cover-names"><span class="caps">Sulthana</span><span class="script">and</span><span class="caps">Faiz</span></p>
     <button type="button" class="btn solid cover-btn" id="cover-btn">Tap to open</button>
     <p class="cover-note">Sound on for music</p>
   </div>
@@ -363,12 +358,12 @@ html.covered,html.covered body{overflow:hidden}
     <div class="panel-in pad">
       <p class="bism" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
       <p class="greet" id="greet" hidden></p>
-      <h1 class="names" aria-label="CHANGE: Bride full name and Groom full name"> <!-- CHANGE -->
-        <span class="row" aria-hidden="true"><span class="caps">CHANGE: Bride name</span></span> <!-- CHANGE -->
+      <h1 class="names" aria-label="Sulthana Mehaboob and Muhammed Faiz Hussain">
+        <span class="row" aria-hidden="true"><span class="caps">Sulthana Mehaboob</span></span>
         <span class="and script" aria-hidden="true">and</span>
-        <span class="row" aria-hidden="true"><span class="caps">CHANGE: Groom name</span></span> <!-- CHANGE -->
+        <span class="row" aria-hidden="true"><span class="caps">Muhammed Faiz Hussain</span></span>
       </h1>
-      <p class="hero-date" id="hero-date">CHANGE: Nikah date &amp; Reception date</p> <!-- CHANGE: e.g. "27 &amp; 28 November 2026" -->
+      <p class="hero-date" id="hero-date">CHANGE: Nikah date &amp; Reception date</p>
       <p class="label wed-of">The wedding of</p>
     </div>
     <button type="button" class="scroll-hint" id="scroll-hint" aria-label="Scroll down for details and RSVP">
@@ -383,8 +378,8 @@ html.covered,html.covered body{overflow:hidden}
       <p class="label">Together with our families</p>
       <h2 class="lede">We're getting <span class="script">married</span> and we'd love you to be there.</h2>
       <div class="parents">
-        <div><span class="label">Son of</span><b>CHANGE: Groom's father &amp; mother</b></div> <!-- CHANGE -->
-        <div><span class="label">Daughter of</span><b>CHANGE: Bride's father &amp; mother</b></div> <!-- CHANGE -->
+        <div><span class="label">Son of</span><b>Zakir Hussain &amp; Fathima Zakir</b></div>
+        <div><span class="label">Daughter of</span><b>Puthalath Mehaboob &amp; Subu Shaharban</b></div>
       </div>
       <p class="label" id="cd-label">Until the Nikah</p>
       <div class="count" aria-label="Countdown">
@@ -399,20 +394,20 @@ html.covered,html.covered body{overflow:hidden}
   <article class="panel ev" id="ev-nikah">
     <div class="bgimg" data-photo="nikah" style="background-position:63% 50%"></div>
     <div class="panel-in pad">
-      <p class="label">CHANGE: Weekday · Date</p> <!-- CHANGE: e.g. "Friday · 27 November 2026" -->
+      <p class="label">CHANGE: Weekday · Date</p>
       <h3 class="ev-title"><span class="caps">Nikah</span></h3>
       <dl class="facts">
-        <div><dt>Time</dt><dd>CHANGE: Nikah time</dd></div> <!-- CHANGE -->
-        <div><dt>Venue</dt><dd>CHANGE: Nikah venue, city, country</dd></div> <!-- CHANGE -->
+        <div><dt>Time</dt><dd>CHANGE: Nikah time</dd></div>
+        <div><dt>Venue</dt><dd>CHANGE: Nikah venue, city, country</dd></div>
       </dl>
       <div class="btns">
-        <a class="btn solid" target="_blank" rel="noopener" href="CHANGE: Google Maps link for the Nikah venue">Open map</a> <!-- CHANGE -->
+        <a class="btn solid" target="_blank" rel="noopener" href="CHANGE: Google Maps link for the Nikah venue">Open map</a>
         <a class="btn" id="cal-nikah" href="/cal/nikah.ics">Add to calendar</a>
       </div>
       <div class="dress">
         <div class="fan" data-palette="nikah"></div>
         <p class="label">Dress code</p>
-        <p class="vibe script">CHANGE: Dress code name</p> <!-- CHANGE -->
+        <p class="vibe script">CHANGE: Dress code name</p>
         <p class="shades" data-shades="nikah"></p>
       </div>
     </div>
@@ -421,20 +416,20 @@ html.covered,html.covered body{overflow:hidden}
   <article class="panel ev" id="ev-rec">
     <div class="bgimg" data-photo="reception" style="background-position:36% 40%"></div>
     <div class="panel-in pad">
-      <p class="label">CHANGE: Weekday · Date</p> <!-- CHANGE -->
+      <p class="label">CHANGE: Weekday · Date</p>
       <h3 class="ev-title"><span class="caps">Reception</span></h3>
       <dl class="facts">
-        <div><dt>Time</dt><dd>CHANGE: Reception time</dd></div> <!-- CHANGE -->
-        <div><dt>Venue</dt><dd>CHANGE: Reception venue, city, country</dd></div> <!-- CHANGE -->
+        <div><dt>Time</dt><dd>CHANGE: Reception time</dd></div>
+        <div><dt>Venue</dt><dd>CHANGE: Reception venue, city, country</dd></div>
       </dl>
       <div class="btns">
-        <a class="btn solid" target="_blank" rel="noopener" href="CHANGE: Google Maps link for the Reception venue">Open map</a> <!-- CHANGE -->
+        <a class="btn solid" target="_blank" rel="noopener" href="CHANGE: Google Maps link for the Reception venue">Open map</a>
         <a class="btn" id="cal-rec" href="/cal/reception.ics">Add to calendar</a>
       </div>
       <div class="dress">
         <div class="fan" data-palette="reception"></div>
         <p class="label">Dress code</p>
-        <p class="vibe script">CHANGE: Dress code name</p> <!-- CHANGE -->
+        <p class="vibe script">CHANGE: Dress code name</p>
         <p class="shades" data-shades="reception"></p>
       </div>
     </div>
@@ -451,8 +446,8 @@ html.covered,html.covered body{overflow:hidden}
           <label class="check" for="r-nikah" id="lbl-nikah"><input type="checkbox" id="r-nikah" checked> Attending the Nikah</label>
           <label class="check" for="r-rec" id="lbl-rec"><input type="checkbox" id="r-rec" checked> Attending the Reception</label>
           <fieldset class="side"><legend class="field">Guest of</legend>
-            <label class="sidechip" for="r-side-b"><input type="radio" name="side" id="r-side-b" value="bride"> CHANGE: Bride's family</label>
-            <label class="sidechip" for="r-side-g"><input type="radio" name="side" id="r-side-g" value="groom"> CHANGE: Groom's family</label>
+            <label class="sidechip" for="r-side-b"><input type="radio" name="side" id="r-side-b" value="bride"> Bride's family</label>
+            <label class="sidechip" for="r-side-g"><input type="radio" name="side" id="r-side-g" value="groom"> Groom's family</label>
           </fieldset>
           <label class="field" for="r-count">Number of guests<select id="r-count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></label>
           <label class="check" for="r-remind"><input type="checkbox" id="r-remind"> Email me a reminder the day before</label>
@@ -498,12 +493,12 @@ html.covered,html.covered body{overflow:hidden}
 </main>
 
 <script>
-const PHOTOS = { hero:"/img/hero.jpg", intro:"/img/intro.jpg", nikah:"/img/nikah.jpg", reception:"/img/reception.jpg", rsvp:"/img/rsvp.jpg", foot:"/img/foot.jpg" }; // CHANGE: replace with your own photo paths
+const PHOTOS = { hero:"/img/hero.jpg", intro:"/img/intro.jpg", nikah:"/img/nikah.jpg", reception:"/img/reception.jpg", rsvp:"/img/rsvp.jpg", foot:"/img/foot.jpg" };
 document.querySelectorAll("[data-photo]").forEach(el=>{ const s=PHOTOS[el.dataset.photo]; if(s) el.style.backgroundImage="url("+s+")"; });
 
 document.querySelectorAll(".hero .panel-in > *").forEach((el,i)=>el.style.setProperty("--n",i));
 
-// CHANGE: dress code colours (name and hex) for each event
+// CHANGE: dress code colour names and hex values for each event
 const DRESS = {
   nikah:[["CHANGE: colour name","#aea584"],["CHANGE: colour name","#acbabb"],["CHANGE: colour name","#c09fa6"],["CHANGE: colour name","#f1d1de"],["CHANGE: colour name","#b1c4b1"],["CHANGE: colour name","#d6d9e2"],["CHANGE: colour name","#fcf4d0"],["CHANGE: colour name","#f9f8f4"]],
   reception:[["CHANGE: colour name","#2c5341"],["CHANGE: colour name","#1e3480"],["CHANGE: colour name","#9e4527"],["CHANGE: colour name","#684048"],["CHANGE: colour name","#69692b"],["CHANGE: colour name","#1e5b5e"],["CHANGE: colour name","#b2306c"],["CHANGE: colour name","#c5904e"]]
@@ -529,7 +524,7 @@ function tick(){
 tick(); setInterval(tick,1000);
 
 function gcal(title,start,end,loc){
-  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+start+"/"+end+"&location="+encodeURIComponent(loc)+"&details="+encodeURIComponent("Wedding of CHANGE: Groom & Bride");
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+start+"/"+end+"&location="+encodeURIComponent(loc)+"&details="+encodeURIComponent("Wedding of Muhammed Faiz Hussain & Sulthana Mehaboob");
 }
 
 // CHANGE: your site URL
@@ -550,7 +545,7 @@ if(API) guests=[];
 else try{ const saved=JSON.parse(localStorage.getItem("demo-rsvps3")||"{}"); guests.forEach(g=>{ if(saved[g.token]) g.rsvp=saved[g.token]; }); (saved._walkins||[]).forEach(w=>guests.push(w)); }catch(e){}
 function inviteMsg(g){
   const ev=g.invite==="both"?"CHANGE: Nikah and Reception with dates and times":g.invite==="nikah"?"CHANGE: Nikah with date and time":"CHANGE: Reception with date and time";
-  return "Assalamu alaikum "+g.name.split(" ")[0]+",\nYou're warmly invited to the "+ev+" of CHANGE: Groom & Bride at CHANGE: venue.\nYour invitation: "+SITE+"/"+g.token;
+  return "Assalamu alaikum "+g.name.split(" ")[0]+",\nYou're warmly invited to the "+ev+" of Muhammed Faiz Hussain & Sulthana Mehaboob at CHANGE: venue.\nYour invitation: "+SITE+"/"+g.token;
 }
 function reminder(g,ev){
   const r=g.rsvp||{nikah:g.invite!=="reception",rec:g.invite!=="nikah"};
@@ -558,14 +553,14 @@ function reminder(g,ev){
   g={...g,nikah:ev?ev==="nikah":r.nikah};
   const which=g.nikah?"CHANGE: the Nikah tomorrow, date, time, venue":"CHANGE: the Reception tomorrow, date, time, venue";
   const dress=g.nikah?"CHANGE: Dress code for the Nikah, with colours.":"CHANGE: Dress code for the Reception, with colours.";
-  return "Assalamu alaikum "+first+",\nA gentle reminder for "+which+".\n"+dress+"\nLocation: "+MAP+"\nInvitation: "+SITE+"\nSee you there! – CHANGE: Groom & Bride";
+  return "Assalamu alaikum "+first+",\nA gentle reminder for "+which+".\n"+dress+"\nLocation: "+MAP+"\nInvitation: "+SITE+"\nSee you there! – Muhammed Faiz Hussain & Sulthana Mehaboob";
 }
 const NIKAH_END=new Date("CHANGE: 2026-11-27T20:00:00+04:00");
 const EVENT_TXT={nikah:{label:"Nikah",when:"CHANGE: Weekday date, time",path:"nikah",dress:"CHANGE: Dress code for the Nikah, with colours."},
                  rec:{label:"Reception",when:"CHANGE: Weekday date, time",path:"reception",dress:"CHANGE: Dress code for the Reception, with colours."}};
 function eventFor(r){ if(!r) return null; if(r.nikah&&(Date.now()<NIKAH_END||!r.rec)) return "nikah"; return r.rec?"rec":(r.nikah?"nikah":null); }
 function groupMsg(ev){ const e=EVENT_TXT[ev];
-  return "Assalamu alaikum! A gentle reminder: the "+e.label+" of CHANGE: Groom & Bride is tomorrow, "+e.when+", at CHANGE: venue.\n"+e.dress+"\nLocation: "+MAP+"\nInvitation: "+SITE+"/"+e.path+"\nSee you there!"; }
+  return "Assalamu alaikum! A gentle reminder: the "+e.label+" of Muhammed Faiz Hussain & Sulthana Mehaboob is tomorrow, "+e.when+", at CHANGE: venue.\n"+e.dress+"\nLocation: "+MAP+"\nInvitation: "+SITE+"/"+e.path+"\nSee you there!"; }
 let PIN="", GROUPS={}, FILTER="all";
 async function mark(body){ if(!API||!PIN) return; try{ await fetch("/api/remind?key="+encodeURIComponent(PIN),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}); }catch(e){} }
 const fmt=t=>new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
@@ -664,12 +659,12 @@ if(API){
   if(sp) go(sp);
 }
 
-// CHANGE: shared invite link labels and event descriptions
+// CHANGE: shared invite link event descriptions
 const LINKS=[["reception","Reception only","CHANGE: the Reception, date, time, venue"],["both","Nikah + Reception","CHANGE: the Nikah and Reception, dates, times, venue"]];
 const lw=document.getElementById("links");
 LINKS.forEach(([id,label,ev])=>{
   const url=SITE+"/"+id;
-  const msg="Assalamu alaikum! You're warmly invited to "+ev+" of CHANGE: Groom & Bride.\nPlease open the invitation and RSVP: "+url;
+  const msg="Assalamu alaikum! You're warmly invited to "+ev+" of Muhammed Faiz Hussain & Sulthana Mehaboob.\nPlease open the invitation and RSVP: "+url;
   const c=document.createElement("div"); c.className="linkcard";
   c.innerHTML='<b></b><code></code><div class="row-b"></div>';
   c.querySelector("b").textContent=label; c.querySelector("code").textContent=url;
@@ -886,4 +881,3 @@ applyAccent();
 
 </body>
 </html>
-```
