@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sulthana Mehaboob & Muhammed Faiz Hussain">
-<meta property="og:description" content="CHANGE: Reception · Date · Venue">
+<meta property="og:description" content="Reception · 2 January 2027, 5:00 PM – 11:00 PM · As-Sulay, Riyadh">
 <meta property="og:url" content="CHANGE: https://your-site.pages.dev/reception">
 <meta property="og:image" content="CHANGE: https://your-site.pages.dev/img/og/reception-v2.jpg">
 <meta property="og:image:width" content="1200">
@@ -363,7 +363,7 @@ html.covered,html.covered body{overflow:hidden}
         <span class="and script" aria-hidden="true">and</span>
         <span class="row" aria-hidden="true"><span class="caps">Muhammed Faiz Hussain</span></span>
       </h1>
-      <p class="hero-date" id="hero-date">CHANGE: Nikah date &amp; Reception date</p>
+      <p class="hero-date" id="hero-date">30 December 2026 &amp; 2 January 2027</p>
       <p class="label wed-of">The wedding of</p>
     </div>
     <button type="button" class="scroll-hint" id="scroll-hint" aria-label="Scroll down for details and RSVP">
@@ -394,14 +394,13 @@ html.covered,html.covered body{overflow:hidden}
   <article class="panel ev" id="ev-nikah">
     <div class="bgimg" data-photo="nikah" style="background-position:63% 50%"></div>
     <div class="panel-in pad">
-      <p class="label">CHANGE: Weekday · Date</p>
+      <p class="label">Wednesday · 30 December 2026</p>
       <h3 class="ev-title"><span class="caps">Nikah</span></h3>
       <dl class="facts">
-        <div><dt>Time</dt><dd>CHANGE: Nikah time</dd></div>
-        <div><dt>Venue</dt><dd>CHANGE: Nikah venue, city, country</dd></div>
+        <div><dt>Venue</dt><dd>Madinah, Saudi Arabia</dd></div>
       </dl>
       <div class="btns">
-        <a class="btn solid" target="_blank" rel="noopener" href="CHANGE: Google Maps link for the Nikah venue">Open map</a>
+        <a class="btn solid" target="_blank" rel="noopener" href="CHANGE: Google Maps link for Madinah venue">Open map</a>
         <a class="btn" id="cal-nikah" href="/cal/nikah.ics">Add to calendar</a>
       </div>
       <div class="dress">
@@ -416,14 +415,14 @@ html.covered,html.covered body{overflow:hidden}
   <article class="panel ev" id="ev-rec">
     <div class="bgimg" data-photo="reception" style="background-position:36% 40%"></div>
     <div class="panel-in pad">
-      <p class="label">CHANGE: Weekday · Date</p>
+      <p class="label">Saturday · 2 January 2027</p>
       <h3 class="ev-title"><span class="caps">Reception</span></h3>
       <dl class="facts">
-        <div><dt>Time</dt><dd>CHANGE: Reception time</dd></div>
-        <div><dt>Venue</dt><dd>CHANGE: Reception venue, city, country</dd></div>
+        <div><dt>Time</dt><dd>5:00 PM – 11:00 PM</dd></div>
+        <div><dt>Venue</dt><dd>As-Sulay, Riyadh, Saudi Arabia</dd></div>
       </dl>
       <div class="btns">
-        <a class="btn solid" target="_blank" rel="noopener" href="CHANGE: Google Maps link for the Reception venue">Open map</a>
+        <a class="btn solid" target="_blank" rel="noopener" href="CHANGE: Google Maps link for As-Sulay venue">Open map</a>
         <a class="btn" id="cal-rec" href="/cal/reception.ics">Add to calendar</a>
       </div>
       <div class="dress">
@@ -442,7 +441,7 @@ html.covered,html.covered body{overflow:hidden}
         <h2 class="rsvp-title">Will you be <span class="script">joining us?</span></h2>
         <form id="f" novalidate>
           <label class="field" for="r-name">Your name<input type="text" id="r-name" autocomplete="name" placeholder="e.g. Shameer K"></label>
-          <label class="field" for="r-phone">WhatsApp number (with country code)<input type="tel" id="r-phone" inputmode="tel" placeholder="+971 50 123 4567"></label>
+          <label class="field" for="r-phone">WhatsApp number (with country code)<input type="tel" id="r-phone" inputmode="tel" placeholder="+966 50 123 4567"></label>
           <label class="check" for="r-nikah" id="lbl-nikah"><input type="checkbox" id="r-nikah" checked> Attending the Nikah</label>
           <label class="check" for="r-rec" id="lbl-rec"><input type="checkbox" id="r-rec" checked> Attending the Reception</label>
           <fieldset class="side"><legend class="field">Guest of</legend>
@@ -512,8 +511,8 @@ document.querySelectorAll("[data-palette]").forEach(el=>{
 });
 document.querySelectorAll("[data-shades]").forEach(el=>{ el.textContent=DRESS[el.dataset.shades].map(x=>x[0]).join(" · "); });
 
-// CHANGE: event start times (ISO format with timezone offset)
-const NIKAH=new Date("CHANGE: 2026-11-27T15:30:00+04:00"), RECEPTION=new Date("CHANGE: 2026-11-28T17:00:00+04:00");
+// Countdown targets. Keep NIKAH for the countdown; the Nikah start time is not shown on the page.
+const NIKAH=new Date("2026-12-30T15:30:00+03:00"), RECEPTION=new Date("2027-01-02T17:00:00+03:00");
 let TARGET=NIKAH;
 function tick(){
   let ms=Math.max(0,TARGET-Date.now());
@@ -544,27 +543,28 @@ let guests=[
 if(API) guests=[];
 else try{ const saved=JSON.parse(localStorage.getItem("demo-rsvps3")||"{}"); guests.forEach(g=>{ if(saved[g.token]) g.rsvp=saved[g.token]; }); (saved._walkins||[]).forEach(w=>guests.push(w)); }catch(e){}
 function inviteMsg(g){
-  const ev=g.invite==="both"?"CHANGE: Nikah and Reception with dates and times":g.invite==="nikah"?"CHANGE: Nikah with date and time":"CHANGE: Reception with date and time";
-  return "Assalamu alaikum "+g.name.split(" ")[0]+",\nYou're warmly invited to the "+ev+" of Muhammed Faiz Hussain & Sulthana Mehaboob at CHANGE: venue.\nYour invitation: "+SITE+"/"+g.token;
+  const ev=g.invite==="both"?"Nikah and Reception with dates and times":g.invite==="nikah"?"Nikah on Wednesday 30 December 2026":"Reception on Saturday 2 January 2027, 5:00 PM – 11:00 PM";
+  return "Assalamu alaikum "+g.name.split(" ")[0]+",\nYou're warmly invited to the "+ev+" of Muhammed Faiz Hussain & Sulthana Mehaboob.\nYour invitation: "+SITE+"/"+g.token;
 }
 function reminder(g,ev){
   const r=g.rsvp||{nikah:g.invite!=="reception",rec:g.invite!=="nikah"};
   const first=g.name.split(" ")[0];
   g={...g,nikah:ev?ev==="nikah":r.nikah};
-  const which=g.nikah?"CHANGE: the Nikah tomorrow, date, time, venue":"CHANGE: the Reception tomorrow, date, time, venue";
+  const which=g.nikah?"the Nikah tomorrow, Wed 30 Dec, Madinah":"the Reception tomorrow, Sat 2 Jan from 5:00 PM to 11:00 PM, As-Sulay, Riyadh";
   const dress=g.nikah?"CHANGE: Dress code for the Nikah, with colours.":"CHANGE: Dress code for the Reception, with colours.";
   return "Assalamu alaikum "+first+",\nA gentle reminder for "+which+".\n"+dress+"\nLocation: "+MAP+"\nInvitation: "+SITE+"\nSee you there! – Muhammed Faiz Hussain & Sulthana Mehaboob";
 }
-const NIKAH_END=new Date("CHANGE: 2026-11-27T20:00:00+04:00");
-const EVENT_TXT={nikah:{label:"Nikah",when:"CHANGE: Weekday date, time",path:"nikah",dress:"CHANGE: Dress code for the Nikah, with colours."},
-                 rec:{label:"Reception",when:"CHANGE: Weekday date, time",path:"reception",dress:"CHANGE: Dress code for the Reception, with colours."}};
+// Time the Nikah day ends, used to switch the host view to the Reception (Saudi time UTC+3)
+const NIKAH_END=new Date("2026-12-30T20:00:00+03:00");
+const EVENT_TXT={nikah:{label:"Nikah",when:"Wednesday 30 December 2026, Madinah",path:"nikah",dress:"CHANGE: Dress code for the Nikah, with colours."},
+                 rec:{label:"Reception",when:"Saturday 2 January 2027, 5:00 PM to 11:00 PM, As-Sulay, Riyadh",path:"reception",dress:"CHANGE: Dress code for the Reception, with colours."}};
 function eventFor(r){ if(!r) return null; if(r.nikah&&(Date.now()<NIKAH_END||!r.rec)) return "nikah"; return r.rec?"rec":(r.nikah?"nikah":null); }
 function groupMsg(ev){ const e=EVENT_TXT[ev];
-  return "Assalamu alaikum! A gentle reminder: the "+e.label+" of Muhammed Faiz Hussain & Sulthana Mehaboob is tomorrow, "+e.when+", at CHANGE: venue.\n"+e.dress+"\nLocation: "+MAP+"\nInvitation: "+SITE+"/"+e.path+"\nSee you there!"; }
+  return "Assalamu alaikum! A gentle reminder: the "+e.label+" of Muhammed Faiz Hussain & Sulthana Mehaboob is tomorrow, "+e.when+".\n"+e.dress+"\nLocation: "+MAP+"\nInvitation: "+SITE+"/"+e.path+"\nSee you there!"; }
 let PIN="", GROUPS={}, FILTER="all";
 async function mark(body){ if(!API||!PIN) return; try{ await fetch("/api/remind?key="+encodeURIComponent(PIN),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}); }catch(e){} }
 const fmt=t=>new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
-const EMAIL_AT={nikah:"CHANGE: day before the Nikah, time",rec:"CHANGE: day before the Reception, time"};
+const EMAIL_AT={nikah:"Tue 29 Dec, evening",rec:"Fri 1 Jan, evening"};
 let EMAILLOG={};
 function emailTargets(ev){ return guests.filter(g=>g.email&&g.rsvp&&g.rsvp.remind&&(ev==="nikah"?g.rsvp.nikah:g.rsvp.rec)); }
 async function sendEmails(ev,test,btn,out){
@@ -659,8 +659,8 @@ if(API){
   if(sp) go(sp);
 }
 
-// CHANGE: shared invite link event descriptions
-const LINKS=[["reception","Reception only","CHANGE: the Reception, date, time, venue"],["both","Nikah + Reception","CHANGE: the Nikah and Reception, dates, times, venue"]];
+// shared invite link event descriptions
+const LINKS=[["reception","Reception only","the Reception on Saturday 2 January 2027, 5:00 PM to 11:00 PM, As-Sulay, Riyadh"],["both","Nikah + Reception","the Nikah (Wednesday 30 December 2026, Madinah) and Reception (Saturday 2 January 2027, 5:00 PM to 11:00 PM, As-Sulay, Riyadh)"]];
 const lw=document.getElementById("links");
 LINKS.forEach(([id,label,ev])=>{
   const url=SITE+"/"+id;
@@ -685,7 +685,7 @@ function applyInvite(invite,guest){
   document.getElementById("ev-rec").hidden=!r;
   document.getElementById("lbl-nikah").hidden=!n; document.getElementById("r-nikah").checked=n;
   document.getElementById("lbl-rec").hidden=!r; document.getElementById("r-rec").checked=r;
-  document.getElementById("hero-date").textContent=invite==="both"?"CHANGE: Nikah date & Reception date":invite==="nikah"?"CHANGE: Nikah date":"CHANGE: Reception date";
+  document.getElementById("hero-date").textContent=invite==="both"?"30 December 2026 & 2 January 2027":invite==="nikah"?"30 December 2026":"2 January 2027";
   TARGET=n?NIKAH:RECEPTION; document.getElementById("cd-label").textContent=n?"Until the Nikah":"Until the Reception"; tick();
   const gr=document.getElementById("greet");
   if(guest){ gr.textContent="Dear "+guest.name+","; gr.hidden=false; document.getElementById("r-name").value=guest.name; document.getElementById("r-phone").value="+"+guest.phone; }
@@ -724,9 +724,9 @@ document.getElementById("f").addEventListener("submit",e=>{
   let phone=document.getElementById("r-phone").value.replace(/\D/g,"");
   const err=document.getElementById("err");
   if(!name){ err.textContent="Please enter your name."; err.hidden=false; return; }
-  if(/^05\d{8}$/.test(phone)) phone="971"+phone.slice(1);
+  if(/^05\d{8}$/.test(phone)) phone="966"+phone.slice(1);
   else if(/^[6-9]\d{9}$/.test(phone)) phone="91"+phone;
-  if(phone.length<11){ err.textContent="Please enter your WhatsApp number with country code, e.g. +971 50 123 4567."; err.hidden=false; return; }
+  if(phone.length<11){ err.textContent="Please enter your WhatsApp number with country code, e.g. +966 50 123 4567."; err.hidden=false; return; }
   const remindOn=document.getElementById("r-remind").checked;
   const email=document.getElementById("r-email").value.trim().toLowerCase();
   if(remindOn&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent="Please enter your email for the reminder, or untick the reminder."; err.hidden=false; return; }
