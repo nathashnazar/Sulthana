@@ -117,6 +117,7 @@
     mix-blend-mode: multiply;
     -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 72%);
     mask-image: radial-gradient(ellipse at center, #000 40%, transparent 72%);
+    will-change: transform;
   }
   .t1 { background-image: url("img/sulthana1.jpeg"); }
   .t2 { background-image: url("img/sulthana2.jpeg"); }
@@ -340,6 +341,33 @@
       btn.disabled = false;
     }
   });
+
+  // Subtle scroll parallax for background photo tiles
+  const tiles = [
+    { el: document.querySelector('.t1'), speed: -0.14 },
+    { el: document.querySelector('.t2'), speed: 0.10 },
+    { el: document.querySelector('.t3'), speed: -0.18 },
+    { el: document.querySelector('.t4'), speed: 0.15 }
+  ];
+
+  let ticking = false;
+  function updateParallax() {
+    const y = window.scrollY;
+    for (const tile of tiles) {
+      if (tile.el) {
+        tile.el.style.transform = `translate3d(0, ${y * tile.speed}px, 0)`;
+      }
+    }
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+  }, { passive: true });
+  updateParallax();
 </script>
 </body>
 </html>
