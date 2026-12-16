@@ -140,13 +140,6 @@ a{color:inherit}
 @keyframes settle{from{opacity:0;transform:translateY(18px)}}
 @keyframes track{from{opacity:0;letter-spacing:.4em}}
 @keyframes drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-2%,-1.5%,0)}}
-.dress{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;border-top:1px solid rgba(255,255,255,.3);padding-top:16px;margin-top:6px}
-.dress .fan{grid-row:span 3}
-.dress .vibe{font-size:1.9rem;line-height:1}
-.fan{position:relative;width:118px;height:84px}
-.fan .chip-s{position:absolute;left:50%;bottom:4px;width:16px;height:74px;margin-left:-8px;border-radius:8px 8px 3px 3px;transform-origin:50% 100%;transform:rotate(calc((var(--k) - 3.5) * 11deg));box-shadow:0 3px 8px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3)}
-.fan .pin{position:absolute;left:50%;bottom:0;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#fff}
-.dress .shades{font-size:.74rem;color:rgba(255,255,255,.8);line-height:1.45}
 .greet{font-family:var(--f-caps);font-style:italic;font-size:1.35rem}
 .acts{display:flex;gap:6px;flex-shrink:0}
 .acts .btn{padding:7px 12px;font-size:.64rem}
@@ -205,9 +198,6 @@ footer .label{color:var(--muted)}
 .chip i{width:12px;height:12px;border-radius:50%}
 .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .dp-note{font-size:.74rem;color:var(--muted)}
-.dress .fan{grid-row:span 3;display:grid;grid-template-columns:repeat(4,24px);gap:6px;width:auto;height:auto;align-self:center}
-.fan .chip-s{position:static;width:24px;height:24px;margin:0;border-radius:5px;transform:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.fan .pin{display:none}
 .rsvp-title .script{font-family:"Cormorant Garamond",Garamond,serif;font-style:italic;font-weight:500;font-size:1.1em}
 #rsvp .glass{max-width:380px;width:100%;margin-inline:auto;padding:18px 16px;gap:12px}
 #rsvp .rsvp-title{font-size:1.8rem}
@@ -363,7 +353,7 @@ html.covered,html.covered body{overflow:hidden}
         <span class="and script" aria-hidden="true">and</span>
         <span class="row" aria-hidden="true"><span class="caps">Muhammed Faiz Hussain</span></span>
       </h1>
-      <p class="hero-date" id="hero-date">30 December 2026 &amp; 2 January 2027</p>
+      <p class="hero-date" id="hero-date">2 January 2027</p>
       <p class="label wed-of">The wedding of</p>
     </div>
     <button type="button" class="scroll-hint" id="scroll-hint" aria-label="Scroll down for details and RSVP">
@@ -394,21 +384,7 @@ html.covered,html.covered body{overflow:hidden}
   <article class="panel ev" id="ev-nikah">
     <div class="bgimg" data-photo="nikah" style="background-position:63% 50%"></div>
     <div class="panel-in pad">
-      <p class="label">Wednesday · 30 December 2026</p>
       <h3 class="ev-title"><span class="caps">Nikah</span></h3>
-      <dl class="facts">
-        <div><dt>Venue</dt><dd>Madinah, Saudi Arabia</dd></div>
-      </dl>
-      <div class="btns">
-        <a class="btn solid" target="_blank" rel="noopener" href="CHANGE: Google Maps link for Madinah venue">Open map</a>
-        <a class="btn" id="cal-nikah" href="/cal/nikah.ics">Add to calendar</a>
-      </div>
-      <div class="dress">
-        <div class="fan" data-palette="nikah"></div>
-        <p class="label">Dress code</p>
-        <p class="vibe script">CHANGE: Dress code name</p>
-        <p class="shades" data-shades="nikah"></p>
-      </div>
     </div>
   </article>
 
@@ -424,12 +400,6 @@ html.covered,html.covered body{overflow:hidden}
       <div class="btns">
         <a class="btn solid" target="_blank" rel="noopener" href="CHANGE: Google Maps link for As-Sulay venue">Open map</a>
         <a class="btn" id="cal-rec" href="/cal/reception.ics">Add to calendar</a>
-      </div>
-      <div class="dress">
-        <div class="fan" data-palette="reception"></div>
-        <p class="label">Dress code</p>
-        <p class="vibe script">CHANGE: Dress code name</p>
-        <p class="shades" data-shades="reception"></p>
       </div>
     </div>
   </article>
@@ -497,20 +467,6 @@ document.querySelectorAll("[data-photo]").forEach(el=>{ const s=PHOTOS[el.datase
 
 document.querySelectorAll(".hero .panel-in > *").forEach((el,i)=>el.style.setProperty("--n",i));
 
-// CHANGE: dress code colour names and hex values for each event
-const DRESS = {
-  nikah:[["CHANGE: colour name","#aea584"],["CHANGE: colour name","#acbabb"],["CHANGE: colour name","#c09fa6"],["CHANGE: colour name","#f1d1de"],["CHANGE: colour name","#b1c4b1"],["CHANGE: colour name","#d6d9e2"],["CHANGE: colour name","#fcf4d0"],["CHANGE: colour name","#f9f8f4"]],
-  reception:[["CHANGE: colour name","#2c5341"],["CHANGE: colour name","#1e3480"],["CHANGE: colour name","#9e4527"],["CHANGE: colour name","#684048"],["CHANGE: colour name","#69692b"],["CHANGE: colour name","#1e5b5e"],["CHANGE: colour name","#b2306c"],["CHANGE: colour name","#c5904e"]]
-};
-function isLight(hex){ const n=parseInt(hex.slice(1),16); const r=n>>16,g=n>>8&255,b=n&255; return (r*299+g*587+b*114)/1000>150; }
-document.querySelectorAll("[data-palette]").forEach(el=>{
-  DRESS[el.dataset.palette].forEach(([n,c],k)=>{
-    const d=document.createElement("div"); d.className="chip-s"; d.style.background=c; d.style.setProperty("--k",k); d.title=n; el.appendChild(d);
-  });
-  const p=document.createElement("i"); p.className="pin"; el.appendChild(p);
-});
-document.querySelectorAll("[data-shades]").forEach(el=>{ el.textContent=DRESS[el.dataset.shades].map(x=>x[0]).join(" · "); });
-
 // Countdown targets. Keep NIKAH for the countdown; the Nikah start time is not shown on the page.
 const NIKAH=new Date("2026-12-30T15:30:00+03:00"), RECEPTION=new Date("2027-01-02T17:00:00+03:00");
 let TARGET=NIKAH;
@@ -543,24 +499,23 @@ let guests=[
 if(API) guests=[];
 else try{ const saved=JSON.parse(localStorage.getItem("demo-rsvps3")||"{}"); guests.forEach(g=>{ if(saved[g.token]) g.rsvp=saved[g.token]; }); (saved._walkins||[]).forEach(w=>guests.push(w)); }catch(e){}
 function inviteMsg(g){
-  const ev=g.invite==="both"?"Nikah and Reception with dates and times":g.invite==="nikah"?"Nikah on Wednesday 30 December 2026":"Reception on Saturday 2 January 2027, 5:00 PM – 11:00 PM";
+  const ev=g.invite==="both"?"Nikah and Reception":g.invite==="nikah"?"Nikah":"Reception on Saturday 2 January 2027, 5:00 PM – 11:00 PM";
   return "Assalamu alaikum "+g.name.split(" ")[0]+",\nYou're warmly invited to the "+ev+" of Muhammed Faiz Hussain & Sulthana Mehaboob.\nYour invitation: "+SITE+"/"+g.token;
 }
 function reminder(g,ev){
   const r=g.rsvp||{nikah:g.invite!=="reception",rec:g.invite!=="nikah"};
   const first=g.name.split(" ")[0];
   g={...g,nikah:ev?ev==="nikah":r.nikah};
-  const which=g.nikah?"the Nikah tomorrow, Wed 30 Dec, Madinah":"the Reception tomorrow, Sat 2 Jan from 5:00 PM to 11:00 PM, As-Sulay, Riyadh";
-  const dress=g.nikah?"CHANGE: Dress code for the Nikah, with colours.":"CHANGE: Dress code for the Reception, with colours.";
-  return "Assalamu alaikum "+first+",\nA gentle reminder for "+which+".\n"+dress+"\nLocation: "+MAP+"\nInvitation: "+SITE+"\nSee you there! – Muhammed Faiz Hussain & Sulthana Mehaboob";
+  const which=g.nikah?"the Nikah tomorrow, Madinah":"the Reception tomorrow, Sat 2 Jan from 5:00 PM to 11:00 PM, As-Sulay, Riyadh";
+  return "Assalamu alaikum "+first+",\nA gentle reminder for "+which+".\nLocation: "+MAP+"\nInvitation: "+SITE+"\nSee you there! – Muhammed Faiz Hussain & Sulthana Mehaboob";
 }
 // Time the Nikah day ends, used to switch the host view to the Reception (Saudi time UTC+3)
 const NIKAH_END=new Date("2026-12-30T20:00:00+03:00");
-const EVENT_TXT={nikah:{label:"Nikah",when:"Wednesday 30 December 2026, Madinah",path:"nikah",dress:"CHANGE: Dress code for the Nikah, with colours."},
-                 rec:{label:"Reception",when:"Saturday 2 January 2027, 5:00 PM to 11:00 PM, As-Sulay, Riyadh",path:"reception",dress:"CHANGE: Dress code for the Reception, with colours."}};
+const EVENT_TXT={nikah:{label:"Nikah",when:"Madinah",path:"nikah"},
+                 rec:{label:"Reception",when:"Saturday 2 January 2027, 5:00 PM to 11:00 PM, As-Sulay, Riyadh",path:"reception"}};
 function eventFor(r){ if(!r) return null; if(r.nikah&&(Date.now()<NIKAH_END||!r.rec)) return "nikah"; return r.rec?"rec":(r.nikah?"nikah":null); }
 function groupMsg(ev){ const e=EVENT_TXT[ev];
-  return "Assalamu alaikum! A gentle reminder: the "+e.label+" of Muhammed Faiz Hussain & Sulthana Mehaboob is tomorrow, "+e.when+".\n"+e.dress+"\nLocation: "+MAP+"\nInvitation: "+SITE+"/"+e.path+"\nSee you there!"; }
+  return "Assalamu alaikum! A gentle reminder: the "+e.label+" of Muhammed Faiz Hussain & Sulthana Mehaboob is tomorrow, "+e.when+".\nLocation: "+MAP+"\nInvitation: "+SITE+"/"+e.path+"\nSee you there!"; }
 let PIN="", GROUPS={}, FILTER="all";
 async function mark(body){ if(!API||!PIN) return; try{ await fetch("/api/remind?key="+encodeURIComponent(PIN),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}); }catch(e){} }
 const fmt=t=>new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
@@ -660,7 +615,7 @@ if(API){
 }
 
 // shared invite link event descriptions
-const LINKS=[["reception","Reception only","the Reception on Saturday 2 January 2027, 5:00 PM to 11:00 PM, As-Sulay, Riyadh"],["both","Nikah + Reception","the Nikah (Wednesday 30 December 2026, Madinah) and Reception (Saturday 2 January 2027, 5:00 PM to 11:00 PM, As-Sulay, Riyadh)"]];
+const LINKS=[["reception","Reception only","the Reception on Saturday 2 January 2027, 5:00 PM to 11:00 PM, As-Sulay, Riyadh"],["both","Nikah + Reception","the Nikah (Madinah) and Reception (Saturday 2 January 2027, 5:00 PM to 11:00 PM, As-Sulay, Riyadh)"]];
 const lw=document.getElementById("links");
 LINKS.forEach(([id,label,ev])=>{
   const url=SITE+"/"+id;
@@ -685,7 +640,7 @@ function applyInvite(invite,guest){
   document.getElementById("ev-rec").hidden=!r;
   document.getElementById("lbl-nikah").hidden=!n; document.getElementById("r-nikah").checked=n;
   document.getElementById("lbl-rec").hidden=!r; document.getElementById("r-rec").checked=r;
-  document.getElementById("hero-date").textContent=invite==="both"?"30 December 2026 & 2 January 2027":invite==="nikah"?"30 December 2026":"2 January 2027";
+  document.getElementById("hero-date").textContent=invite==="nikah"?"":"2 January 2027";
   TARGET=n?NIKAH:RECEPTION; document.getElementById("cd-label").textContent=n?"Until the Nikah":"Until the Reception"; tick();
   const gr=document.getElementById("greet");
   if(guest){ gr.textContent="Dear "+guest.name+","; gr.hidden=false; document.getElementById("r-name").value=guest.name; document.getElementById("r-phone").value="+"+guest.phone; }
