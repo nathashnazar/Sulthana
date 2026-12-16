@@ -103,7 +103,7 @@
   .note { font-size: .85rem; color: var(--muted); text-align: center; margin-top: 10px; }
   footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 30px 0 0; }
 
-  /* Background: faded photo collage blended into the palette */
+  /* Background: sequential faded photo stages blended into the palette */
   .bg-blend { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
   .bg-blend::after {
     content: ""; position: absolute; inset: 0;
@@ -113,32 +113,32 @@
     position: absolute;
     background-size: cover; background-position: center;
     filter: grayscale(1) contrast(1.05);
-    opacity: .22;
+    opacity: 0;
     mix-blend-mode: multiply;
     -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 72%);
     mask-image: radial-gradient(ellipse at center, #000 40%, transparent 72%);
-    will-change: transform;
+    will-change: transform, opacity;
   }
   .t1 { background-image: url("img/sulthana1.jpeg"); }
   .t2 { background-image: url("img/sulthana2.jpeg"); }
   .t3 { background-image: url("img/sulthana3.JPG"); }
   .t4 { background-image: url("img/sulthana4.JPG"); }
 
-  /* Mobile (default) */
-  .tile { width: 70vw; aspect-ratio: 3 / 4; }
-  .t1 { top: 2%; left: -22vw; }
-  .t2 { top: 34%; right: -20vw; }
-  .t3 { bottom: 4%; left: -12vw; width: 60vw; }
-  .t4 { top: 66%; right: -18vw; width: 55vw; }
+  /* Mobile (default): staggered left/right positions for each sequential photo */
+  .tile { width: 78vw; aspect-ratio: 3 / 4; top: 18%; }
+  .t1 { left: -14vw; }
+  .t2 { right: -14vw; }
+  .t3 { left: -10vw; }
+  .t4 { right: -10vw; }
 
   /* Tablet and desktop */
   @media (min-width: 900px) {
     .wrap { max-width: 1040px; padding-top: 48px; }
-    .tile { width: 30vw; aspect-ratio: auto; }
-    .t1 { top: -6%; left: -4vw; width: 34vw; height: 80vh; }
-    .t2 { top: 36%; right: -3vw; width: 28vw; height: 60vh; }
-    .t3 { bottom: -4%; left: 26vw; width: 24vw; height: 70vh; }
-    .t4 { top: 10%; right: 16vw; width: 20vw; height: 50vh; }
+    .tile { width: 34vw; height: 76vh; aspect-ratio: auto; top: 12%; }
+    .t1 { left: 2vw; }
+    .t2 { right: 2vw; }
+    .t3 { left: 4vw; }
+    .t4 { right: 4vw; }
     .events-grid { grid-template-columns: 1fr 1fr; }
     .countdown { max-width: 640px; margin-left: auto; margin-right: auto; }
     form { max-width: 620px; margin-left: auto; margin-right: auto; }
@@ -342,32 +342,54 @@
     }
   });
 
-  // Subtle scroll parallax for background photo tiles
-  const tiles = [
-    { el: document.querySelector('.t1'), speed: -0.14 },
-    { el: document.querySelector('.t2'), speed: 0.10 },
-    { el: document.querySelector('.t3'), speed: -0.18 },
-    { el: document.querySelector('.t4'), speed: 0.15 }
-  ];
-
+  // Sequential one-by-one image scroll reveal
+  const tiles = Array.from(document.querySelectorAll('.tile'));
+  const MAX_OPACITY = 0.26;
   let ticking = false;
-  function updateParallax() {
-    const y = window.scrollY;
-    for (const tile of tiles) {
-      if (tile.el) {
-        tile.el.style.transform = `translate3d(0, ${y * tile.speed}px, 0)`;
+
+  function updateSequentialTiles() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const count = tiles.length;
+    const step = 1 / count;
+
+    tiles.forEach((tile, i) => {
+      // Local progress (0 to 1) for this image's quarter of the page
+      const start = i * step;
+      const local = (progress - start) / step;
+
+      if (local < -0.15 || local > 1.15) {
+        tile.style.opacity = '0';
+        return;
       }
-    }
+
+      // Smooth fade in during first 30%, hold in middle, fade out during last 30%
+      let alpha = 1;
+      if (local < 0.3) {
+        alpha = Math.max(0, (local + 0.15) / 0.45);
+      } else if (local > 0.7) {
+        alpha = Math.max(0, (1.15 - local) / 0.45);
+      }
+
+      // Drift upward from +70px to -70px as this section scrolls past
+      const clamped = Math.min(1.15, Math.max(-0.15, local));
+      const yOffset = (0.5 - clamped) * 140;
+
+      tile.style.opacity = (alpha * MAX_OPACITY).toFixed(3);
+      tile.style.transform = `translate3d(0, ${yOffset.toFixed(1)}px, 0)`;
+    });
+
     ticking = false;
   }
 
   window.addEventListener('scroll', () => {
     if (!ticking) {
-      requestAnimationFrame(updateParallax);
+      requestAnimationFrame(updateSequentialTiles);
       ticking = true;
     }
   }, { passive: true });
-  updateParallax();
+  window.addEventListener('resize', updateSequentialTiles, { passive: true });
+  updateSequentialTiles();
 </script>
 </body>
 </html>
