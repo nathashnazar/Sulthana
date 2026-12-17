@@ -530,8 +530,6 @@ function applyInvite(invite,guest){
   const n=invite!=="reception", r=invite!=="nikah";
   document.getElementById("ev-nikah").hidden=!n;
   document.getElementById("ev-rec").hidden=!r;
-  document.getElementById("lbl-nikah").hidden=!n; document.getElementById("r-nikah").checked=n;
-  document.getElementById("lbl-rec").hidden=!r; document.getElementById("r-rec").checked=r;
   document.getElementById("hero-date").textContent=invite==="nikah"?"":"2 January 2027";
   TARGET=n?NIKAH:RECEPTION; document.getElementById("cd-label").textContent=n?"Until the Nikah":"Until the Reception"; tick();
   const gr=document.getElementById("greet");
@@ -579,6 +577,7 @@ document.getElementById("f").addEventListener("submit",e=>{
   if(!sideEl){ err.textContent="Please choose Bride's family or Groom's family."; err.hidden=false; return; }
   err.hidden=true;
   const side=sideEl.value;
+  const r={nikah:document.getElementById("r-nikah").checked&&current.invite!=="reception",rec:document.getElementById("r-rec").checked&&current.invite!=="nikah",count:document.getElementById("r-count").value};
   if(API){
     const btn=document.querySelector('#f button[type="submit"]');
     btn.disabled=true; btn.textContent="Sending…";
