@@ -11,7 +11,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="/img/hero.jpg">
+<link rel="preload" as="image" href="./img/hero.jpg">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Muhammed Faiz Hussain & Sulthana Mehaboob Wedding</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -417,7 +417,7 @@ html.covered,html.covered body{overflow:hidden}
 </main>
 
 <script>
-const PHOTOS = { hero:"/img/hero.jpg", intro:"/img/intro.jpg", nikah:"/img/nikah.jpg", reception:"/img/reception.jpg", rsvp:"/img/rsvp.jpg", foot:"/img/foot.jpg" };
+const PHOTOS = { hero:"./img/hero.jpg", intro:"./img/intro.jpg", nikah:"./img/nikah.jpg", reception:"./img/reception.jpg", rsvp:"./img/rsvp.jpg", foot:"./img/foot.jpg" };
 document.querySelectorAll("[data-photo]").forEach(el=>{ const s=PHOTOS[el.dataset.photo]; if(s) el.style.backgroundImage="url("+s+")"; });
 document.querySelectorAll(".hero .panel-in > *").forEach((el,i)=>el.style.setProperty("--n",i));
 
