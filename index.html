@@ -579,7 +579,6 @@ document.getElementById("f").addEventListener("submit",e=>{
   if(!sideEl){ err.textContent="Please choose Bride's family or Groom's family."; err.hidden=false; return; }
   err.hidden=true;
   const side=sideEl.value;
-  const r={nikah:document.getElementById("r-nikah").checked&&current.invite!=="reception",rec:document.getElementById("r-rec").checked&&current.invite!=="nikah",count:document.getElementById("r-count").value};
   if(API){
     const btn=document.querySelector('#f button[type="submit"]');
     btn.disabled=true; btn.textContent="Sending…";
