@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sulthana Mehaboob & Muhammed Faiz Hussain">
@@ -63,10 +62,10 @@ a{color:inherit}
 :root[data-tone="bw"] .bgimg,:root[data-tone="bw"] .backdrop{filter:grayscale(1) contrast(1.06)}
 .panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.1) 30%,rgba(0,0,0,.45) 62%,rgba(0,0,0,.82) 100%)}
 .panel-in{position:relative;z-index:1;padding-block:96px 56px;display:flex;flex-direction:column;gap:22px;width:100%;max-width:760px;margin-inline:auto}
-.photo-tag{position:absolute;z-index:3;top:calc(14px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));font-size:.64rem;color:rgba(255,255,255,.75);border:1px dashed rgba(255,255,255,.45);border-radius:999px;padding:3px 10px}
 
 .hero .panel-in{align-items:center;text-align:center;gap:24px;padding-bottom:36px;padding-top:max(64px,9vh);min-height:100svh}
-.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.12) 16%,rgba(0,0,0,0) 34%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.6) 72%,rgba(0,0,0,.85) 90%,#000 100%)!important}.hero .bism{order:-2;margin-bottom:auto}
+.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.35) 35%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.85) 100%)}
+.hero .bism{order:-2;margin-bottom:auto}
 .hero .wed-of{order:0;margin-bottom:-14px}
 .hero .names{order:1}
 .hero .hero-date{order:2}
@@ -84,7 +83,6 @@ a{color:inherit}
 .names{display:flex;flex-direction:column;align-items:center;margin-block:16px min(22vh,210px)}
 .names .row{display:flex;align-items:center;gap:10px;padding-block:.05em}
 .names .caps{font-size:calc(clamp(1.7rem,7.5vw,2.8rem) * var(--caps-scale,1))}
-.names .flank{font-size:.62rem;font-weight:600;letter-spacing:.14em;color:#fff}
 .names .and{font-size:clamp(2.5rem,11vw,3.6rem);color:#fff;margin-block:-.22em -.08em;transform:rotate(-8deg);position:relative;z-index:1}
 .hero-date{font-family:var(--f-caps);font-size:1.4rem;letter-spacing:.02em}
 @media (max-height:700px){.hero .panel-in{gap:16px;padding-top:64px;padding-bottom:36px}.names{margin-block:8px 70px}}
@@ -94,20 +92,6 @@ a{color:inherit}
 .parents{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid rgba(255,255,255,.3);padding-top:18px}
 .parents div{min-width:0;display:flex;flex-direction:column;gap:4px}
 .parents b{font-weight:500}
-.parents small{font-size:.8rem;color:rgba(255,255,255,.78);line-height:1.45}
-.hosts{font-size:1.1rem;font-weight:500;line-height:1.4}
-.invites{font-family:var(--f-caps);font-style:italic;font-size:1.05rem;line-height:1.5;color:rgba(255,255,255,.92)}
-.sonof{line-height:1.8}
-.when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:420px;margin-top:8px}
-.when:has(>[hidden]){grid-template-columns:1fr}
-.when div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px;min-width:0}
-.when div:not([hidden]) ~ div:not([hidden]){border-left:1px solid rgba(255,255,255,.45)}
-.when small{font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
-.when b{font-family:var(--f-caps);font-weight:400;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
-.venue{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:6px}
-.venue b{font-family:var(--f-caps);font-weight:400;font-size:1.45rem;line-height:1.2}
-.venue small{font-size:.92rem;letter-spacing:.08em}
-.foot{font-size:2.4rem;color:var(--fg);text-align:center;line-height:1.1}
 .links{display:flex;flex-direction:column;gap:10px}
 .linkcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .linkcard b{font-family:var(--f-caps);font-weight:400;font-size:1.3rem}
@@ -136,13 +120,10 @@ a{color:inherit}
   .hero .names .caps{animation:track 1.8s cubic-bezier(.2,.7,.2,1) .6s both}
   .panel:nth-of-type(even) .bgimg{animation-direction:alternate-reverse}
 }
-@keyframes develop{from{filter:brightness(2.1) contrast(.5) blur(5px)}to{filter:none}}
 @keyframes settle{from{opacity:0;transform:translateY(18px)}}
 @keyframes track{from{opacity:0;letter-spacing:.4em}}
 @keyframes drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-2%,-1.5%,0)}}
 .greet{font-family:var(--f-caps);font-style:italic;font-size:1.35rem}
-.acts{display:flex;gap:6px;flex-shrink:0}
-.acts .btn{padding:7px 12px;font-size:.64rem}
 .host .btn{border-color:var(--line)}
 .tag{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--hl);color:var(--hl);margin-right:6px}
 
@@ -165,15 +146,12 @@ select option{color:#f4f1ef;background:#181716}
 .err{color:#ffb3bd;font-size:.86rem;font-weight:600}
 
 footer{padding-block:48px 110px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
-footer .caps{font-size:3.4rem}
 footer .label{color:var(--muted)}
 
 .host{padding-block:64px;display:flex;flex-direction:column;gap:20px}
 .host h2{font-family:var(--f-caps);font-size:2.4rem;line-height:1}
 .host h2 .script{font-size:1.5em}
 .host .label{color:var(--muted)}
-.notice{border-left:2px solid var(--accent);padding:4px 0 4px 14px;color:var(--muted);font-size:.94rem}
-.notice b{color:var(--fg)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stats div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 12px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .stats .caps{font-size:2.3rem;font-variant-numeric:tabular-nums;transform-origin:left}
@@ -183,9 +161,7 @@ footer .label{color:var(--muted)}
 .guests .who{min-width:0}
 .guests .who b{font-weight:600;display:block}
 .guests .who small{color:var(--muted);font-size:.82rem}
-.pill{font-size:.7rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);flex-shrink:0}
-.wa{flex-shrink:0;padding:7px 14px}
-.preview{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:.9rem;white-space:pre-line}
+.sides{color:var(--muted);font-size:.86rem}
 
 .demo-panel{position:fixed;z-index:60;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:min(330px,calc(100vw - 24px));background:var(--surface);color:var(--fg);border:1px solid var(--accent);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
 .demo-panel summary{cursor:pointer;padding:10px 16px;font:600 .78rem var(--f-body);list-style:none;display:flex;align-items:center;gap:8px}
@@ -229,7 +205,7 @@ footer .label{color:var(--muted)}
 .tryph .chip{align-self:flex-start}
 @media (max-width:899px){
   .hero .bgimg{background-size:auto 60svh!important;background-position:54% 30%!important;background-color:#051c69}
-  .hero::after{background:linear-gradient(180deg,#000 10%,rgba(0,0,0,.5) 24%,rgba(0,0,0,.3) 45%,rgba(0,0,0,.75) 62%,#000 74%)!important}
+  .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.12) 16%,rgba(0,0,0,0) 34%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.6) 72%,rgba(0,0,0,.85) 90%,#000 100%)!important}
   .hero .names{margin-block:10px 8svh}
 }
 @media (min-width:900px){
@@ -264,42 +240,24 @@ html.covered,html.covered body{overflow:hidden}
 .tm-file{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px;font:.82rem var(--f-body)}
 .invlinks{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
 .invlinks summary{cursor:pointer;margin-bottom:12px}
-.guests li .acts .btn{padding:7px 14px;font-size:.64rem}
 .side{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .side legend{margin-bottom:6px;padding:0}
 .sidechip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 14px;font-size:.9rem;cursor:pointer}
 .sidechip:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
 .sidechip input{accent-color:var(--accent)}
-.sides{color:var(--muted);font-size:.86rem}
-.gcards{display:flex;flex-direction:column;gap:10px}
-.gcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.gcard.done{border-color:#3d6b4f}
-.gcard b{display:block;font-family:var(--f-caps);font-weight:400;font-size:1.3rem}
-.gcard small{color:var(--muted);font-size:.8rem}
-.gcard.done small{color:#7fbf95}
-.gcard .row-b{display:flex;gap:6px;flex-wrap:wrap}
-.gcard .btn{padding:8px 12px;font-size:.64rem}
 #filters{margin-block:8px 4px}
-.guests li.done b{opacity:.7}
-.sent{font-size:.72rem;color:#7fbf95;margin-right:6px;white-space:nowrap}
-.sent.muted{color:var(--muted)}
 .guests .tag{white-space:nowrap}
-.side{flex-direction:row}
-.guests .acts{display:flex;align-items:center;gap:6px}
-.gcard small{display:block}
-.gcard .out{color:var(--fg);font-size:.82rem}
-.tmail{background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:9px 11px;font:.9rem var(--f-body)}
-@media (max-width:899px){
-  #ev-rec .bgimg{bottom:auto;height:54svh;background-size:auto 100%!important;background-position:50% 50%!important}
-  #ev-rec::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.3) 25%,rgba(0,0,0,.85) 42svh,#000 54svh)!important}
-  #ev-rec .panel-in{padding-top:48svh}
-}
 .scroll-hint{white-space:nowrap;position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#fff;cursor:pointer;font:600 .62rem var(--f-body);letter-spacing:.22em;text-transform:uppercase;opacity:.92;transition:opacity .4s;padding:8px 14px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .scroll-hint svg{color:var(--accent)}
 .scroll-hint.gone{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){ .scroll-hint svg{animation:bob 1.6s ease-in-out infinite} }
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 .hero .panel-in{padding-bottom:max(84px,10svh)!important}
+@media (max-width:899px){
+  #ev-rec .bgimg{bottom:auto;height:54svh;background-size:auto 100%!important;background-position:50% 50%!important}
+  #ev-rec::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.3) 25%,rgba(0,0,0,.85) 42svh,#000 54svh)!important}
+  #ev-rec .panel-in{padding-top:48svh}
+}
 </style>
 
 <details class="demo-panel" id="demo-panel" hidden><summary>Colours &amp; host view</summary><div class="dp-body">
@@ -341,6 +299,7 @@ html.covered,html.covered body{overflow:hidden}
 </div>
 <button type="button" class="music-btn" id="music-btn" aria-label="Pause music" hidden><span class="bars"><i></i><i></i><i></i></span></button>
 <audio id="music" src="/music.mp3" preload="auto" loop></audio>
+
 <!-- GUEST -->
 <main id="guest" class="col">
   <header class="panel hero">
@@ -386,9 +345,6 @@ html.covered,html.covered body{overflow:hidden}
     <div class="panel-in pad">
       <p class="label">Wednesday · 30 December 2026</p>
       <h3 class="ev-title"><span class="caps">Nikah</span></h3>
-      <dl class="facts">
-        <div><dt>Venue</dt><dd>Madinah, Saudi Arabia</dd></div>
-      </dl>
     </div>
   </article>
 
@@ -423,12 +379,10 @@ html.covered,html.covered body{overflow:hidden}
             <label class="sidechip" for="r-side-g"><input type="radio" name="side" id="r-side-g" value="groom"> Groom's family</label>
           </fieldset>
           <label class="field" for="r-count">Number of guests<select id="r-count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></label>
-          <label class="check" for="r-remind"><input type="checkbox" id="r-remind"> Email me a reminder the day before</label>
-          <label class="field" for="r-email" id="lbl-email" hidden>Your email<input type="email" id="r-email" autocomplete="email" inputmode="email" placeholder="name@example.com"></label>
           <p class="err" id="err" hidden></p>
           <button class="btn solid" type="submit" style="align-self:flex-start">Send</button>
         </form>
-        <div class="ok" id="ok" hidden><span class="script">Jazakallah khair</span><b id="ok-name"></b><p style="color:rgba(255,255,255,.8)">Your RSVP is in. You'll get a WhatsApp reminder with the venue map the day before each event.</p></div>
+        <div class="ok" id="ok" hidden><span class="script">Jazakallah khair</span><b id="ok-name"></b><p style="color:rgba(255,255,255,.8)">Your RSVP is in. Thank you for letting us know.</p></div>
       </div>
     </div>
   </section>
@@ -441,26 +395,23 @@ html.covered,html.covered body{overflow:hidden}
   </footer>
 </main>
 
+<!-- HOST -->
 <main id="host" class="col" hidden>
   <section class="host pad">
     <p class="label">For the family</p>
-    <h2>Guests &amp; <span class="script">reminders</span></h2>
+    <h2>Guests &amp; <span class="script">replies</span></h2>
     <form id="pinf" class="pinf" hidden>
       <label class="label" for="pin">Family PIN</label>
       <div class="pinrow"><input id="pin" type="password" inputmode="numeric" autocomplete="off"><button class="btn solid" type="submit">Open</button></div>
       <p class="err" id="pinerr" hidden></p>
     </form>
     <div id="replies">
-    <div class="stats"><div><span class="caps" id="s-inv">0</span><span>Coming in total</span></div><div><span class="caps" id="s-nik">0</span><span>Nikah</span></div><div><span class="caps" id="s-rec">0</span><span>Reception</span></div></div>
-    <p class="sides" id="sides"></p>
-    <p class="label" style="margin-top:22px">Email reminders</p>
-    <p class="notice">Sent automatically the evening before each event to everyone who asked for a reminder. You can also send them now, or send yourself a test first.</p>
-    <div class="gcards" id="gcards"></div>
-    <p class="label" style="margin-top:26px">Guests</p>
-    <div class="chips" id="filters"></div>
-    <ul class="guests" id="list"></ul>
-    <div class="preview" id="msg" hidden></div>
-    <details class="invlinks"><summary class="label">Invite links to share</summary><div class="links" id="links"></div></details>
+      <div class="stats"><div><span class="caps" id="s-inv">0</span><span>Coming in total</span></div><div><span class="caps" id="s-nik">0</span><span>Nikah</span></div><div><span class="caps" id="s-rec">0</span><span>Reception</span></div></div>
+      <p class="sides" id="sides"></p>
+      <p class="label" style="margin-top:26px">Guests</p>
+      <div class="chips" id="filters"></div>
+      <ul class="guests" id="list"></ul>
+      <details class="invlinks"><summary class="label">Invite links to share</summary><div class="links" id="links"></div></details>
     </div>
   </section>
 </main>
@@ -468,10 +419,9 @@ html.covered,html.covered body{overflow:hidden}
 <script>
 const PHOTOS = { hero:"/img/hero.jpg", intro:"/img/intro.jpg", nikah:"/img/nikah.jpg", reception:"/img/reception.jpg", rsvp:"/img/rsvp.jpg", foot:"/img/foot.jpg" };
 document.querySelectorAll("[data-photo]").forEach(el=>{ const s=PHOTOS[el.dataset.photo]; if(s) el.style.backgroundImage="url("+s+")"; });
-
 document.querySelectorAll(".hero .panel-in > *").forEach((el,i)=>el.style.setProperty("--n",i));
 
-// Countdown targets. Keep NIKAH for the countdown; the Nikah start time is not shown on the page.
+// Countdown targets (Saudi time UTC+3)
 const NIKAH=new Date("2026-12-30T15:30:00+03:00"), RECEPTION=new Date("2027-01-02T17:00:00+03:00");
 let TARGET=NIKAH;
 function tick(){
@@ -482,121 +432,60 @@ function tick(){
 }
 tick(); setInterval(tick,1000);
 
-function gcal(title,start,end,loc){
-  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+start+"/"+end+"&location="+encodeURIComponent(loc)+"&details="+encodeURIComponent("Wedding of Muhammed Faiz Hussain & Sulthana Mehaboob");
-}
-
-// CHANGE: your site URL
-const SITE="CHANGE: https://your-site.pages.dev";
+// CHANGE: your website address (invite links are built from this)
+const SITE="https://nathashnazar.github.io/Sulthana/";
 // CHANGE: paste your Google Apps Script web app URL here (leave empty for demo mode)
 const API="";
-// CHANGE: Google Maps link for the venue (used in reminders)
-const MAP="https://maps.app.goo.gl/hUGjT9zU94sXeBqi7";
-const INVITE_LABEL={both:"Both link",nikah:"Nikah link",reception:"Reception link"};
+const INVITE_LABEL={both:"Both",nikah:"Nikah",reception:"Reception"};
+
 let guests=[
-  {token:"k7x2",side:"groom",reminded:{nikah:"2026-11-26T16:40:00Z"},name:"Shameer K",phone:"919800000001",invite:"both",rsvp:{nikah:true,rec:true,count:"2",remind:true}},
-  {token:"z8q1",side:"bride",email:"fazil@example.com",emailed:{nikah:"2026-11-26T14:00:00Z"},name:"Fazil Rahman",phone:"919800000003",invite:"nikah",rsvp:{nikah:true,rec:false,count:"1",remind:true}},
-  {token:"p3m9",side:"bride",email:"nisha@example.com",name:"Nisha & family",phone:"919800000002",invite:"reception",rsvp:{nikah:false,rec:true,count:"4",remind:true}},
-  {token:"r2t4",side:"groom",name:"Jaseel M",phone:"971500000004",invite:"reception",rsvp:{nikah:false,rec:true,count:"2",remind:true}},
-  {token:"h6w3",side:"bride",name:"Ameen Uncle",phone:"971500000005",invite:"both",rsvp:{nikah:true,rec:true,count:"3",remind:false}},
+  {token:"k7x2",side:"groom",name:"Shameer K",phone:"919800000001",invite:"both",rsvp:{nikah:true,rec:true,count:"2"}},
+  {token:"z8q1",side:"bride",name:"Fazil Rahman",phone:"919800000003",invite:"nikah",rsvp:{nikah:true,rec:false,count:"1"}},
+  {token:"p3m9",side:"bride",name:"Nisha & family",phone:"919800000002",invite:"reception",rsvp:{nikah:false,rec:true,count:"4"}},
+  {token:"r2t4",side:"groom",name:"Jaseel M",phone:"971500000004",invite:"reception",rsvp:{nikah:false,rec:true,count:"2"}},
+  {token:"h6w3",side:"bride",name:"Ameen Uncle",phone:"971500000005",invite:"both",rsvp:{nikah:true,rec:true,count:"3"}},
 ];
 if(API) guests=[];
-else try{ const saved=JSON.parse(localStorage.getItem("demo-rsvps3")||"{}"); guests.forEach(g=>{ if(saved[g.token]) g.rsvp=saved[g.token]; }); (saved._walkins||[]).forEach(w=>guests.push(w)); }catch(e){}
-function inviteMsg(g){
-  const ev=g.invite==="both"?"Nikah and Reception":g.invite==="nikah"?"Nikah":"Reception on Saturday 2 January 2027, 5:00 PM – 11:00 PM";
-  return "Assalamu alaikum "+g.name.split(" ")[0]+",\nYou're warmly invited to the "+ev+" of Muhammed Faiz Hussain & Sulthana Mehaboob.\nYour invitation: "+SITE+"/"+g.token;
+else try{ const saved=JSON.parse(localStorage.getItem("demo-rsvps4")||"{}"); guests.forEach(g=>{ if(saved[g.token]) g.rsvp=saved[g.token]; }); (saved._walkins||[]).forEach(w=>guests.push(w)); }catch(e){}
+
+let PIN="", FILTER="all";
+
+function statusOf(r){
+  if(!r) return "Not replied";
+  const evs=[r.nikah&&"Nikah",r.rec&&"Reception"].filter(Boolean);
+  return evs.length ? (parseInt(r.count)||0)+" coming · "+evs.join(" + ") : "Not coming";
 }
-function reminder(g,ev){
-  const r=g.rsvp||{nikah:g.invite!=="reception",rec:g.invite!=="nikah"};
-  const first=g.name.split(" ")[0];
-  g={...g,nikah:ev?ev==="nikah":r.nikah};
-  const which=g.nikah?"the Nikah tomorrow, Madinah":"the Reception tomorrow, Sat 2 Jan from 5:00 PM to 11:00 PM, As-Sulay, Riyadh";
-  return "Assalamu alaikum "+first+",\nA gentle reminder for "+which+".\nLocation: "+MAP+"\nInvitation: "+SITE+"\nSee you there! – Muhammed Faiz Hussain & Sulthana Mehaboob";
-}
-// Time the Nikah day ends, used to switch the host view to the Reception (Saudi time UTC+3)
-const NIKAH_END=new Date("2026-12-30T20:00:00+03:00");
-const EVENT_TXT={nikah:{label:"Nikah",when:"Madinah",path:"nikah"},
-                 rec:{label:"Reception",when:"Saturday 2 January 2027, 5:00 PM to 11:00 PM, As-Sulay, Riyadh",path:"reception"}};
-function eventFor(r){ if(!r) return null; if(r.nikah&&(Date.now()<NIKAH_END||!r.rec)) return "nikah"; return r.rec?"rec":(r.nikah?"nikah":null); }
-function groupMsg(ev){ const e=EVENT_TXT[ev];
-  return "Assalamu alaikum! A gentle reminder: the "+e.label+" of Muhammed Faiz Hussain & Sulthana Mehaboob is tomorrow, "+e.when+".\nLocation: "+MAP+"\nInvitation: "+SITE+"/"+e.path+"\nSee you there!"; }
-let PIN="", GROUPS={}, FILTER="all";
-async function mark(body){ if(!API||!PIN) return; try{ await fetch("/api/remind?key="+encodeURIComponent(PIN),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}); }catch(e){} }
-const fmt=t=>new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
-const EMAIL_AT={nikah:"Tue 29 Dec, evening",rec:"Fri 1 Jan, evening"};
-let EMAILLOG={};
-function emailTargets(ev){ return guests.filter(g=>g.email&&g.rsvp&&g.rsvp.remind&&(ev==="nikah"?g.rsvp.nikah:g.rsvp.rec)); }
-async function sendEmails(ev,test,btn,out){
-  btn.disabled=true; const old=btn.textContent; btn.textContent="Sending…";
-  try{ const res=await fetch("/api/send?key="+encodeURIComponent(PIN),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:ev,test:test||""})});
-    const d=await res.json(); if(!d.ok) throw new Error(d.error||"failed");
-    out.textContent=test?("Test sent to "+test+". Check your inbox (and spam)."):("Sent to "+d.sent+" guest"+(d.sent===1?"":"s")+"."+(d.left?" "+d.left+" left: Gmail's daily limit is reached, the rest go out automatically at 9 AM.":""));
-    if(!test) await loadReplies(PIN);
-  }catch(e){ out.textContent="Couldn't send: "+e.message; }
-  btn.disabled=false; btn.textContent=old;
-}
-function renderGroups(){
-  const w=document.getElementById("gcards"); w.innerHTML="";
-  ["nikah","rec"].forEach(ev=>{
-    const e=EVENT_TXT[ev], all=emailTargets(ev), left=all.filter(g=>!(g.emailed&&g.emailed[ev])), log=EMAILLOG[ev];
-    const c=document.createElement("div"); c.className="gcard"+(all.length&&!left.length?" done":"");
-    c.innerHTML='<div><b></b><small class="st1"></small><small class="st2"></small></div><div class="row-b"></div><small class="out"></small>';
-    c.querySelector("b").textContent=e.label+" reminder";
-    c.querySelector(".st1").textContent=all.length?(all.length-left.length)+" of "+all.length+" emailed":"No one has asked for an email reminder yet";
-    c.querySelector(".st2").textContent=left.length?("Goes out automatically "+EMAIL_AT[ev]):(log?"✓ Last sent "+fmt(log):"");
-    const out=c.querySelector(".out"), rb=c.querySelector(".row-b");
-    if(API){
-      const now=document.createElement("button"); now.type="button"; now.className="btn solid"; now.textContent="Send now ("+left.length+")"; now.disabled=!left.length;
-      now.onclick=()=>{ if(now.dataset.sure!=="1"){ now.dataset.sure="1"; now.textContent="Tap again to send "+left.length; return; } sendEmails(ev,"",now,out); };
-      const tst=document.createElement("button"); tst.type="button"; tst.className="btn"; tst.textContent="Send me a test";
-      tst.onclick=()=>{ const inp=c.querySelector(".tmail"); if(inp.hidden){ inp.hidden=false; inp.focus(); return; } const v=inp.value.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ out.textContent="Type your email first."; return; } sendEmails(ev,v,tst,out); };
-      rb.append(now,tst);
-      const inp=document.createElement("input"); inp.type="email"; inp.className="tmail"; inp.placeholder="your@email.com"; inp.hidden=true; c.insertBefore(inp,out);
-    }
-    w.appendChild(c);
-  });
-}
+
 function renderFilters(){
   const w=document.getElementById("filters"); w.innerHTML="";
-  [["all","All"],["bride","Bride side"],["groom","Groom side"],["todo","Not reminded"]].forEach(([id,l])=>{
+  [["all","All"],["bride","Bride side"],["groom","Groom side"]].forEach(([id,l])=>{
     const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=l; b.setAttribute("aria-pressed",FILTER===id);
-    b.onclick=()=>{ FILTER=id; renderHost(); }; w.appendChild(b); });
+    b.onclick=()=>{ FILTER=id; renderHost(); }; w.appendChild(b);
+  });
 }
 function renderHost(){
-  const list=document.getElementById("list"); list.innerHTML=""; let nik=0, rec=0, tot=0, bs=0, gs=0;
-  guests.forEach(g=>{ const r=g.rsvp, c=r?(parseInt(r.count)||0):0; if(r&&r.nikah) nik+=c; if(r&&r.rec) rec+=c;
-    if(r&&(r.nikah||r.rec)){ tot+=c; if(g.side==="bride") bs+=c; if(g.side==="groom") gs+=c; } });
-  const shown=guests.filter(g=>{ const ev=eventFor(g.rsvp); const done=ev&&g.reminded&&g.reminded[ev];
-    if(FILTER==="bride"||FILTER==="groom") return g.side===FILTER;
-    if(FILTER==="todo") return g.rsvp&&g.rsvp.remind&&ev&&!done&&!(g.emailed&&g.emailed[ev]);
-    return true; });
-  shown.forEach(g=>{
-    const r=g.rsvp, c=r?(parseInt(r.count)||0):0, ev=eventFor(r), done=ev&&g.reminded&&g.reminded[ev];
-    const li=document.createElement("li"); if(done) li.className="done";
-    li.innerHTML='<div class="who"><b></b><small><span class="tag"></span><span class="st"></span></small></div><div class="acts"></div>';
+  const list=document.getElementById("list"); list.innerHTML="";
+  let nik=0, rec=0, tot=0, bs=0, gs=0;
+  guests.forEach(g=>{
+    const r=g.rsvp, c=r?(parseInt(r.count)||0):0;
+    if(r&&r.nikah) nik+=c;
+    if(r&&r.rec) rec+=c;
+    if(r&&(r.nikah||r.rec)){ tot+=c; if(g.side==="bride") bs+=c; if(g.side==="groom") gs+=c; }
+  });
+  guests.filter(g=>FILTER==="all"||g.side===FILTER).forEach(g=>{
+    const li=document.createElement("li");
+    li.innerHTML='<div class="who"><b></b><small><span class="tag"></span><span class="st"></span></small></div>';
     li.querySelector("b").textContent=g.name;
-    li.querySelector(".tag").textContent=g.side==="bride"?"Bride side":g.side==="groom"?"Groom side":INVITE_LABEL[g.invite];
-    const evs=[r&&r.nikah&&"Nikah",r&&r.rec&&"Reception"].filter(Boolean).join(" + ");
-    li.querySelector(".st").textContent=r?(evs?c+" coming · "+evs:"Not coming"):"Not replied";
-    const acts=li.querySelector(".acts");
-    const mailed=ev&&g.emailed&&g.emailed[ev];
-    if(r&&r.remind&&g.email){ const t=document.createElement("span"); t.className="sent"+(mailed?"":" muted"); t.textContent=mailed?"✉ Emailed":"✉ Email due"; acts.appendChild(t); }
-    else if(r&&r.remind&&ev){
-      if(done){ const t=document.createElement("span"); t.className="sent"; t.textContent="✓ Reminded"; acts.appendChild(t); }
-      const rm=document.createElement("a"); rm.className="btn"+(done?"":" solid"); rm.target="_blank"; rm.rel="noopener";
-      rm.href="https://wa.me/"+g.phone+"?text="+encodeURIComponent(reminder(g,ev)); rm.textContent=done?"Again":"Remind";
-      rm.onclick=()=>{ g.reminded=g.reminded||{}; g.reminded[ev]=new Date().toISOString(); mark({phone:g.phone,event:ev}); setTimeout(renderHost,300); };
-      acts.appendChild(rm);
-    } else if(r&&!r.remind){ const t=document.createElement("span"); t.className="sent muted"; t.textContent="No reminder"; acts.appendChild(t); }
-    if(!API){ const v=document.createElement("button"); v.type="button"; v.className="btn"; v.textContent="View"; v.onclick=()=>openAs(g); acts.appendChild(v); }
+    li.querySelector(".tag").textContent=g.side==="bride"?"Bride side":g.side==="groom"?"Groom side":(INVITE_LABEL[g.invite]||"");
+    li.querySelector(".st").textContent=statusOf(g.rsvp);
     list.appendChild(li);
   });
-  if(!shown.length){ const li=document.createElement("li"); li.innerHTML='<small style="color:var(--muted)">Nobody here yet.</small>'; list.appendChild(li); }
+  if(!list.children.length){ const li=document.createElement("li"); li.innerHTML='<small style="color:var(--muted)">Nobody here yet.</small>'; list.appendChild(li); }
   document.getElementById("s-inv").textContent=tot;
   document.getElementById("s-nik").textContent=nik;
   document.getElementById("s-rec").textContent=rec;
   document.getElementById("sides").textContent="Bride side: "+bs+" people  ·  Groom side: "+gs+" people";
-  renderFilters(); renderGroups();
+  renderFilters();
 }
 renderHost();
 
@@ -604,8 +493,8 @@ async function loadReplies(pin){
   const res=await fetch(API+"?key="+encodeURIComponent(pin));
   const d=await res.json();
   if(!d.ok) throw new Error("pin");
-  PIN=pin; GROUPS=d.groups||{}; EMAILLOG=d.emaillog||{};
-  guests=d.rows.map((x,i)=>({token:"s"+i,name:String(x.name),phone:String(x.phone),side:x.side||"",email:x.email||"",emailed:x.emailed||{},invite:x.invite||"both",reminded:x.reminded||{},rsvp:{nikah:!!x.nikah,rec:!!x.rec,count:String(x.count),remind:!!x.remind}}));
+  PIN=pin;
+  guests=d.rows.map((x,i)=>({token:"s"+i,name:String(x.name),phone:String(x.phone),side:x.side||"",invite:x.invite||"both",rsvp:{nikah:!!x.nikah,rec:!!x.rec,count:String(x.count||"")}}));
   renderHost();
 }
 if(API){
@@ -618,19 +507,19 @@ if(API){
   if(sp) go(sp);
 }
 
-// shared invite link event descriptions
-const LINKS=[["reception","Reception only","the Reception on Saturday 2 January 2027, 5:00 PM to 11:00 PM, As-Sulay, Riyadh"],["both","Nikah + Reception","the Nikah (Madinah) and Reception (Saturday 2 January 2027, 5:00 PM to 11:00 PM, As-Sulay, Riyadh)"]];
+// Invite links
+const LINKS=[["reception","Reception only"],["both","Nikah + Reception"]];
 const lw=document.getElementById("links");
-LINKS.forEach(([id,label,ev])=>{
+LINKS.forEach(([id,label])=>{
   const url=SITE+"/"+id;
-  const msg="Assalamu alaikum! You're warmly invited to "+ev+" of Muhammed Faiz Hussain & Sulthana Mehaboob.\nPlease open the invitation and RSVP: "+url;
+  const msg="Assalamu alaikum! You're warmly invited to the wedding of Muhammed Faiz Hussain & Sulthana Mehaboob.\nPlease open the invitation and RSVP: "+url;
   const c=document.createElement("div"); c.className="linkcard";
   c.innerHTML='<b></b><code></code><div class="row-b"></div>';
   c.querySelector("b").textContent=label; c.querySelector("code").textContent=url;
   const rb=c.querySelector(".row-b");
   const wa=document.createElement("a"); wa.className="btn solid"; wa.target="_blank"; wa.rel="noopener"; wa.href="https://wa.me/?text="+encodeURIComponent(msg); wa.textContent="Share on WhatsApp"; rb.appendChild(wa);
   const cp=document.createElement("button"); cp.type="button"; cp.className="btn"; cp.textContent="Copy message";
-  cp.onclick=()=>{ const done=()=>{cp.textContent="Copied"; setTimeout(()=>cp.textContent="Copy message",1500);}; try{ navigator.clipboard.writeText(msg).then(done,()=>{ const r=document.createRange(); r.selectNodeContents(c.querySelector("code")); getSelection().removeAllRanges(); getSelection().addRange(r); }); }catch(e){} };
+  cp.onclick=()=>{ const done=()=>{cp.textContent="Copied"; setTimeout(()=>cp.textContent="Copy message",1500);}; try{ navigator.clipboard.writeText(msg).then(done,()=>{}); }catch(e){} };
   rb.appendChild(cp);
   const pv=document.createElement("button"); pv.type="button"; pv.className="btn"; pv.textContent="Preview"; pv.onclick=()=>{ applyInvite(id,null); show("guest"); }; rb.appendChild(pv);
   lw.appendChild(c);
@@ -677,6 +566,7 @@ function fromHash(){
 window.addEventListener("hashchange",fromHash);
 fromHash();
 
+// RSVP form submit
 document.getElementById("f").addEventListener("submit",e=>{
   e.preventDefault();
   const name=document.getElementById("r-name").value.trim();
@@ -686,27 +576,26 @@ document.getElementById("f").addEventListener("submit",e=>{
   if(/^05\d{8}$/.test(phone)) phone="966"+phone.slice(1);
   else if(/^[6-9]\d{9}$/.test(phone)) phone="91"+phone;
   if(phone.length<11){ err.textContent="Please enter your WhatsApp number with country code, e.g. +966 50 123 4567."; err.hidden=false; return; }
-  const remindOn=document.getElementById("r-remind").checked;
-  const email=document.getElementById("r-email").value.trim().toLowerCase();
-  if(remindOn&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent="Please enter your email for the reminder, or untick the reminder."; err.hidden=false; return; }
   const sideEl=document.querySelector('input[name="side"]:checked');
   if(!sideEl){ err.textContent="Please choose Bride's family or Groom's family."; err.hidden=false; return; }
   err.hidden=true;
   const side=sideEl.value;
-  const r={nikah:document.getElementById("r-nikah").checked&&current.invite!=="reception",rec:document.getElementById("r-rec").checked&&current.invite!=="nikah",count:document.getElementById("r-count").value,remind:document.getElementById("r-remind").checked};
+  const r={nikah:document.getElementById("r-nikah").checked&&current.invite!=="reception",rec:document.getElementById("r-rec").checked&&current.invite!=="nikah",count:document.getElementById("r-count").value};
   if(API){
     const btn=document.querySelector('#f button[type="submit"]');
     btn.disabled=true; btn.textContent="Sending…";
-    fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,phone,side,email:remindOn?email:"",invite:current.invite,nikah:r.nikah,rec:r.rec,count:r.count,remind:r.remind})})
+    // text/plain avoids a CORS preflight, which Apps Script does not support
+    fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({name,phone,side,invite:current.invite,nikah:r.nikah,rec:r.rec,count:r.count})})
       .then(res=>{ if(!res.ok) throw new Error("send"); document.getElementById("f").hidden=true; document.getElementById("ok-name").textContent=name.split(" ")[0]; document.getElementById("ok").hidden=false; })
       .catch(()=>{ err.textContent="Couldn't send. Check your internet and tap Send again."; err.hidden=false; })
       .finally(()=>{ btn.disabled=false; btn.textContent="Send"; });
     return;
   }
-  let saved={}; try{ saved=JSON.parse(localStorage.getItem("demo-rsvps3")||"{}"); }catch(e){}
+  // Demo mode: keep the reply in this browser only
+  let saved={}; try{ saved=JSON.parse(localStorage.getItem("demo-rsvps4")||"{}"); }catch(e){}
   if(current.guest){ current.guest.rsvp=r; saved[current.guest.token]=r; }
-  else { const w={token:"w"+Date.now().toString(36),name,phone,invite:current.invite,rsvp:r}; guests.push(w); (saved._walkins=saved._walkins||[]).push(w); }
-  try{ localStorage.setItem("demo-rsvps3",JSON.stringify(saved)); }catch(e){}
+  else { const w={token:"w"+Date.now().toString(36),name,phone,side,invite:current.invite,rsvp:r}; guests.push(w); (saved._walkins=saved._walkins||[]).push(w); }
+  try{ localStorage.setItem("demo-rsvps4",JSON.stringify(saved)); }catch(e){}
   renderHost();
   document.getElementById("f").hidden=true;
   document.getElementById("ok-name").textContent=name.split(" ")[0];
@@ -762,15 +651,11 @@ applyTone();
   document.getElementById("tm-file").onchange=e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return; available=true; audio.src=URL.createObjectURL(f); audio.currentTime=0; play(); };
 })();
 
-(function(){ const cb=document.getElementById("r-remind"), lb=document.getElementById("lbl-email");
-  cb.addEventListener("change",()=>{ lb.hidden=!cb.checked; if(cb.checked) document.getElementById("r-email").focus(); }); })();
-
 (function(){
   const hint=document.getElementById("scroll-hint"), hero=document.querySelector(".hero");
   const next=()=>hero.nextElementSibling;
   hint.onclick=()=>{ const n=next(); if(n) n.scrollIntoView({behavior:"smooth"}); };
-  let scrolled=false;
-  addEventListener("scroll",()=>{ if(scrollY>40){ scrolled=true; hint.classList.add("gone"); } else hint.classList.remove("gone"); },{passive:true});
+  addEventListener("scroll",()=>{ if(scrollY>40) hint.classList.add("gone"); else hint.classList.remove("gone"); },{passive:true});
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const SPEED=45, PAUSE=2600, IDLE=10000;
   let running=false, raf=0, last=0, acc=0, pauseUntil=0, idleT=0, done=false, paused={};
